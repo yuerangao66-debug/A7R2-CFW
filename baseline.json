@@ -1,0 +1,246 @@
+{
+  "model": "ILCE-7RM2",
+  "version": "4.01",
+  "reference_name": "Update_ILCE7RM2V401.exe",
+  "bytes": 274158784,
+  "sha256": "257690fc2a8e3cc81cc0bfb257de89de3c4cd30c846526fba20c8ebfe2210cb8",
+  "digest_source": "locally measured on Sony download",
+  "scope": "Windows installer entries and DAT outer chunks only",
+  "groups": 2,
+  "entry_count": 28,
+  "updater_xml_count": 14,
+  "entries": [
+    {
+      "group": 1,
+      "name": "FirmwareData_ILCE7RM2V401.dat",
+      "bytes": 265366704,
+      "sha256": "4be43aa29547648bf247b18271b7fffb027b745d20a885170ed83e70c88ac2a3",
+      "chunks": [
+        {
+          "tag": "DATV",
+          "bytes": 4
+        },
+        {
+          "tag": "PROV",
+          "bytes": 4
+        },
+        {
+          "tag": "UDID",
+          "bytes": 116
+        },
+        {
+          "tag": "FDAT",
+          "bytes": 265366528
+        },
+        {
+          "tag": "DEND",
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "name": "FirmwareUpdaterEg.exe",
+      "bytes": 119320,
+      "sha256": "456be842c627af7e09f94b827949e45df9bbdb2d6e2492c70b5db4a2670dc81e"
+    },
+    {
+      "group": 1,
+      "name": "FirmwareUpdaterImg.dll",
+      "bytes": 79384,
+      "sha256": "c9189572c61ba9e5aafbb7807cbc1295c7f79cb98431f323622fc5a8729ef6ce"
+    },
+    {
+      "group": 1,
+      "name": "mfc100u.dll",
+      "bytes": 4422992,
+      "sha256": "bc50848aeef466dff4a3d8c386bf0d0ec35b8e5b438031ae885aa5371f2e1a42"
+    },
+    {
+      "group": 1,
+      "name": "MFC90U.DLL",
+      "bytes": 1162744,
+      "sha256": "e30aabb518361fbeaf8068ffc786845ee84abbf1f71ae7d2733a11286531595a"
+    },
+    {
+      "group": 1,
+      "name": "Microsoft.VC90.CRT.manifest",
+      "bytes": 524,
+      "sha256": "9e0220511d4ebdb014cc17ecb8319d57e3b0fea09681a80d8084aa8647196582"
+    },
+    {
+      "group": 1,
+      "name": "Microsoft.VC90.MFC.manifest",
+      "bytes": 548,
+      "sha256": "f7205c5c0a629d0cc60e30e288e339f08616be67b55757d4a403a2b54e23922b"
+    },
+    {
+      "group": 1,
+      "name": "ModelName.ini",
+      "bytes": 25,
+      "sha256": "fee92fd96f97d6f4dde5cf6c7198e8da0db0f9dc9014be5a19ace9c7b42c4973"
+    },
+    {
+      "group": 1,
+      "name": "msvcp100.dll",
+      "bytes": 421200,
+      "sha256": "b2ad109c15eaa92079582787b7772ba0a2f034f7d075907ff87028df0eaea671"
+    },
+    {
+      "group": 1,
+      "name": "msvcp90.dll",
+      "bytes": 568832,
+      "sha256": "4f7ed27b532888ce72b96e52952073eab2354160d1156924489054b7fa9b0b1a"
+    },
+    {
+      "group": 1,
+      "name": "msvcr100.dll",
+      "bytes": 773968,
+      "sha256": "8793353461826fbd48f25ea8b835be204b758ce7510db2af631b28850355bd18"
+    },
+    {
+      "group": 1,
+      "name": "msvcr90.dll",
+      "bytes": 655872,
+      "sha256": "ed0170d3de86da33e02bfa1605eec8ff6010583481b1c530843867c1939d2185"
+    },
+    {
+      "group": 1,
+      "name": "StrCS.xml",
+      "bytes": 5657,
+      "sha256": "c05fc466a43d96fc378bd33bf6f33972d2adb979ca1a9bb4bb82f90029a5115a",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrCT.xml",
+      "bytes": 5610,
+      "sha256": "5a6d9d53d4d226b823d47e4a85047218b40a4ac0f2d0ad841550e284182295d0",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrDE.xml",
+      "bytes": 7449,
+      "sha256": "10c626257802f4984f4e89f12121c0159d95ff16311685db6d8df0c8e5fbb618",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrES.xml",
+      "bytes": 7429,
+      "sha256": "1fe0196718113e31e0b9c6793d18ab7713338d274abe50474f5e30e977fab923",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrFR.xml",
+      "bytes": 7519,
+      "sha256": "058b15f11d22f121852110a54018f96a708d416892c277858e0e2610d8022319",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrIT.xml",
+      "bytes": 7417,
+      "sha256": "44b7476c3eba0f6d71273c3a1f0b163484c2e9a5bd3ff9778b89f846de7fd3cd",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrJP.xml",
+      "bytes": 8491,
+      "sha256": "b5e8a87be571f2de6f5b3f1030b0da7de153ab5df1b4fd576cbd07e16b11a53f",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrKR.xml",
+      "bytes": 7439,
+      "sha256": "2dd99c505d0ebd6d2cdc3de050d9ce42e0a6de20088f6145cd7274229b236577",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrNL.xml",
+      "bytes": 6672,
+      "sha256": "c3cf85c57909d148ff6f7b64ba1351a6d3bc98af0d2c08563cf685df8cdfbe12",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrPL.xml",
+      "bytes": 6928,
+      "sha256": "6cb6759aeec8064a5727d761e0ae1fa1cc90cda8910364b09dca94a3770333cb",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrPTBR.xml",
+      "bytes": 6810,
+      "sha256": "4d095829f86cec2f99473a4f64d7cdd0a2becd28d9b9ed307ac14cfb175dfa5d",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrRU.xml",
+      "bytes": 10085,
+      "sha256": "d2a0b2044d0d3483b9da0be74bec78df384acfd5577149c2eb185c1421acc51e",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrSE.xml",
+      "bytes": 6663,
+      "sha256": "1bbde39db731aeb516247a09853a6d048f7d2311a2b522a208b9a4a36c06a62a",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "StrUS.xml",
+      "bytes": 6481,
+      "sha256": "65eb4aeb09be4a56b8dba5a0270cc7c6b19d62e963af707931b1abceb5f62e69",
+      "xml_root": "FIRMUP_RESOURCE",
+      "string_count": 39,
+      "has_connect_prompt": true
+    },
+    {
+      "group": 1,
+      "name": "XpStorageDevice_WinXp2k.dll",
+      "bytes": 20360,
+      "sha256": "f4a3ac69dd7a580b67260bcb6236d9ab8b7d59fa0cc488a035abd1182b5d294c"
+    },
+    {
+      "group": 2,
+      "name": "Settings.ini",
+      "bytes": 1632,
+      "sha256": "0c9039b7ffdbaee051197508938197dff4c249111a8500868fb2b140979deb5a"
+    }
+  ]
+}

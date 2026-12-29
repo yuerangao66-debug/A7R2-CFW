@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="996" viewBox="0 0 1080 996" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">ILCE-7RM2 4.01 原厂 SteadyShot 静态路径</title>
+  <desc id="desc">从资源、处理类、模型事件、对象消息、序列回调到系统消息队列。虚线表示尚未追通的边。物理控制器未定位。</desc>
+  <defs>
+    <marker id="s" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#146857"/></marker>
+    <marker id="d" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#9b510e"/></marker>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#14354b;font-size:18px}
+      .title{font-size:25px;font-weight:700}
+      .name{font-size:20px;font-weight:700}
+      .sub{font-size:17px;fill:#38566b}
+      .mono{font-family:Consolas,"Courier New",monospace;font-size:18px}
+      .step{fill:#fff;font-size:18px;font-weight:700;text-anchor:middle}
+      .gap{fill:#8a460b;font-size:17px}
+      .card{fill:#fff;stroke:#b5cbd4;stroke-width:1.5}
+      .data{fill:#e4f4ef;stroke:#73ac9e;stroke-width:1.5}
+      .call,.missing{fill:none;stroke-width:2.6}
+      .call{stroke:#146857;marker-end:url(#s)}
+      .missing{stroke:#9b510e;stroke-dasharray:7 5;marker-end:url(#d)}
+    </style>
+  </defs>
+  <rect width="1080" height="996" rx="16" fill="#f2f7f9"/>
+  <text x="30" y="43" class="title">SteadyShot　静态照片设置路径</text>
+  <path d="M553 34h44" class="call"/><text x="608" y="40" class="sub">可复核的调用或表项</text>
+  <path d="M812 34h44" class="missing"/><text x="868" y="40" class="gap">未追通的分派或路由</text>
+  <rect class="card" x="30" y="70" width="499" height="110" rx="10"/>
+  <text class="name" x="51" y="101">菜单数据　CautionConfig.so</text>
+  <text x="51" y="132">文字键、帮助键、属性值与 47 档焦距</text>
+  <text x="51" y="158" class="sub">两套节点表与双语 UXC、焦距转换表逐项吻合</text>
+  <rect class="card" x="551" y="70" width="499" height="110" rx="10"/>
+  <text class="name" x="572" y="101">开关调用点　viewUnified4.so</text>
+  <text class="mono" x="572" y="132">BLX → WrapperStillSteadyShot</text>
+  <text class="sub" x="572" y="158">经 PLT 绑定，具体触发控件待确认</text>
+  <path class="missing" d="M56 180v64"/><text class="gap" x="77" y="217">属性读取与用户确认动作之间仍缺调用证据</text>
+  <path class="call" d="M576 180v64"/><text class="sub" x="597" y="217">检查、转换、经管理器虚表调用</text>
+  <rect class="data" x="30" y="246" width="1020" height="110" rx="10"/>
+  <text class="name" x="52" y="277">viewUnified2.so　CmnViewProcessDataMgr 与具体处理类</text>
+  <text x="52" y="308">开关 0x2B / 0xDE</text><text x="394" y="308">调整 0x134</text><text x="734" y="308">焦距 0x133</text>
+  <text class="mono" x="52" y="334">ParamList  0x176</text><text class="mono" x="394" y="334">ParamList  0x299</text><text class="mono" x="734" y="334">ParamList  0x29F</text>
+  <path class="call" d="M56 356v49"/><text class="sub" x="77" y="387">静态照片分支调用 requestModelExecute，操作号 0x1C</text>
+  <rect class="card" x="30" y="407" width="1020" height="79" rx="10"/>
+  <text class="name" x="52" y="438">libObj.so　模型事件</text>
+  <text class="mono" x="52" y="466">viewManagerIf → createRequestModelExecuteEvent → EventManager::push</text>
+  <path class="missing" d="M56 486v50"/><text class="gap" x="77" y="518">入队到接收对象的投递尚未追通。两端的操作号与三组参数键一致</text>
+  <rect class="card" x="30" y="538" width="1020" height="81" rx="10"/>
+  <text class="name" x="52" y="569">libObj.so　静态照片处理分支</text>
+  <text x="52" y="597">分派 0x1C → 0x006729EC → MWF::ObjMsg（0x3100 / 0x755E）→ IssueCommandAsync</text>
+  <path class="missing" d="M56 619v50"/><text class="gap" x="77" y="651">发送端与接收分支匹配。具体 MWF 队列投递未还原</text>
+  <rect class="card" x="30" y="671" width="1020" height="88" rx="10"/>
+  <text class="name" x="52" y="703">libObj.so　CamUser::SequenceSetStillSteadyShot</text>
+  <text x="52" y="733">0x755E 分支构造对象，将 0x00AE1968 回调加入容器。回调内部调用转换与发送函数</text>
+  <path class="call" d="M56 759v49"/><text class="sub" x="77" y="790">从回调函数体开始核对，未观测回调调度时序</text>
+  <rect class="data" x="30" y="810" width="1020" height="78" rx="10"/>
+  <text class="name" x="52" y="840">系统消息接口　0x0094947C</text>
+  <text x="52" y="868">分配消息缓冲区、复制数据、调用 osal_snd_msg。libosal_uipc.so 导出同名符号</text>
+  <path class="missing" d="M56 888v47"/><text class="gap" x="77" y="918">接收端、处理器归属与执行机构仍需独立证据</text>
+  <text x="52" y="969" class="name">未定位　机身与镜头的协调逻辑、姿态估计、执行器闭环</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1180" width="1280" height="1180" role="img" aria-labelledby="title desc">
+<title id="title">原厂与 Scalar 摄影环境的生命周期</title>
+<desc id="desc">系统加载、应用切换以及两条拍照模型树路径的静态证据，未进行实机观测。</desc>
+ <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 6 3 0 6Z" fill="#60788a"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}.solid{stroke:#60788a;stroke-width:2;fill:none}</style>
+<rect x="0" y="0" width="1280" height="1180" rx="0" fill="#f3f6f9" stroke="none"/>
+<rect x="0" y="0" width="1280" height="105" rx="0" fill="#122f44" stroke="none"/>
+<text x="42" y="45" fill="white" font-size="30" font-weight="700" text-anchor="start">ILCE-7RM2  4.01    /    摄影环境生命周期</text>
+<text x="42" y="81" fill="#cee5ef" font-size="17" font-weight="400" text-anchor="start">P1.2    离线静态分析     ·     箭头表示有条件的代码路径或树关系     ·     各区分别阅读，实际顺序以设备观测为准</text>
+<rect x="22" y="124" width="1236" height="204" rx="13" fill="#fff" stroke="none"/>
+<text x="42" y="161" fill="#196e6b" font-size="17" font-weight="700" text-anchor="start">01</text>
+<text x="83" y="161" fill="#16334a" font-size="22" font-weight="700" text-anchor="start">系统模块管理</text>
+<text x="1236" y="161" fill="#4f6576" font-size="16" font-weight="400" text-anchor="end">im.elf 根据 IMDB 条目调度，和应用切换分开</text>
+<rect x="44" y="184" width="264" height="77" rx="10" fill="#eff7fc" stroke="#bbd5e5"/>
+<text x="60" y="213" fill="#154962" font-size="19" font-weight="700" text-anchor="start">Init  ·  建立服务</text>
+<text x="60" y="240" fill="#254157" font-size="16" font-weight="400" text-anchor="start">备份值不等于 5 才初始化</text>
+<rect x="345" y="184" width="254" height="77" rx="10" fill="#eff7fc" stroke="#bbd5e5"/>
+<text x="361" y="213" fill="#154962" font-size="19" font-weight="700" text-anchor="start">S 1 → 3 → 4</text>
+<text x="361" y="240" fill="#254157" font-size="16" font-weight="400" text-anchor="start">参数登记与观察者注册</text>
+<rect x="636" y="184" width="282" height="77" rx="10" fill="#fff6df" stroke="#e7d1a0"/>
+<text x="652" y="213" fill="#674306" font-size="19" font-weight="700" text-anchor="start">Sus / Res  ·  已有实例</text>
+<text x="652" y="240" fill="#254157" font-size="16" font-weight="400" text-anchor="start">缓存失效 / 恢复回调为空</text>
+<rect x="955" y="184" width="278" height="77" rx="10" fill="#eff7fc" stroke="#bbd5e5"/>
+<text x="971" y="213" fill="#154962" font-size="19" font-weight="700" text-anchor="start">Exit  ·  最后引用释放</text>
+<text x="971" y="240" fill="#254157" font-size="16" font-weight="400" text-anchor="start">注销回调，有实例则清理</text>
+<path d="M308 222H345" class="solid" marker-end="url(#arrow)"/>
+<text x="44" y="301" fill="#1b3447" font-size="17" font-weight="400" text-anchor="start">S 表示 ScalarDaemon 内部状态。Sus 和 Res 由系统遍历单独调度，现有证据没有把它们绑定到每次应用进出。</text>
+<rect x="22" y="345" width="1236" height="334" rx="13" fill="#fff" stroke="none"/>
+<text x="42" y="382" fill="#196e6b" font-size="17" font-weight="700" text-anchor="start">02</text>
+<text x="83" y="382" fill="#16334a" font-size="22" font-weight="700" text-anchor="start">视图与服务切换</text>
+<text x="1236" y="382" fill="#4f6576" font-size="16" font-weight="400" text-anchor="end">同一视图管理器最多选择一个模型树控制 ID</text>
+<rect x="44" y="404" width="262" height="77" rx="10" fill="#eff7fc" stroke="#bbd5e5"/>
+<text x="60" y="433" fill="#154962" font-size="19" font-weight="700" text-anchor="start">原厂应用列表入口</text>
+<text x="60" y="460" fill="#254157" font-size="16" font-weight="400" text-anchor="start">view/SCALAR · app_list</text>
+<rect x="340" y="404" width="257" height="77" rx="10" fill="#eff7fc" stroke="#bbd5e5"/>
+<text x="356" y="433" fill="#154962" font-size="19" font-weight="700" text-anchor="start">ScalarView 创建</text>
+<text x="356" y="460" fill="#254157" font-size="16" font-weight="400" text-anchor="start">模式字写 1，注册回调</text>
+<rect x="631" y="404" width="280" height="77" rx="10" fill="#eaf8f3" stroke="#acd9cc"/>
+<text x="647" y="433" fill="#0c6557" font-size="19" font-weight="700" text-anchor="start">ABT 命令 2 → S 6 → 9</text>
+<text x="647" y="460" fill="#254157" font-size="16" font-weight="400" text-anchor="start">异步作业 0xF000</text>
+<rect x="945" y="404" width="288" height="77" rx="10" fill="#eaf8f3" stroke="#acd9cc"/>
+<text x="961" y="433" fill="#0c6557" font-size="19" font-weight="700" text-anchor="start">SCALAR_NEUTRAL → SCALAR</text>
+<text x="961" y="460" fill="#254157" font-size="16" font-weight="400" text-anchor="start">分阶段等回执，完成写 S 5</text>
+<path d="M306 442h34" class="solid" marker-end="url(#arrow)"/>
+<path d="M597 442h34" class="solid" marker-end="url(#arrow)"/>
+<path d="M911 442h34" class="solid" marker-end="url(#arrow)"/>
+<rect x="44" y="510" width="262" height="77" rx="10" fill="#eaf8f3" stroke="#acd9cc"/>
+<text x="60" y="539" fill="#0c6557" font-size="19" font-weight="700" text-anchor="start">ABT 命令 5</text>
+<text x="60" y="566" fill="#254157" font-size="16" font-weight="400" text-anchor="start">退出完成消息，进入 A2D</text>
+<rect x="340" y="510" width="257" height="77" rx="10" fill="#fff6df" stroke="#e7d1a0"/>
+<text x="356" y="539" fill="#674306" font-size="19" font-weight="700" text-anchor="start">有客户端时进入 S 8</text>
+<text x="356" y="566" fill="#254157" font-size="16" font-weight="400" text-anchor="start">定时等待，超时可提前返回</text>
+<rect x="631" y="510" width="280" height="77" rx="10" fill="#eaf8f3" stroke="#acd9cc"/>
+<text x="647" y="539" fill="#0c6557" font-size="19" font-weight="700" text-anchor="start">正常清理 S 7 → 4</text>
+<text x="647" y="566" fill="#254157" font-size="16" font-weight="400" text-anchor="start">恢复设置，取消任务</text>
+<rect x="945" y="510" width="288" height="77" rx="10" fill="#eff7fc" stroke="#bbd5e5"/>
+<text x="961" y="539" fill="#154962" font-size="19" font-weight="700" text-anchor="start">独立的视图退出分支</text>
+<text x="961" y="566" fill="#254157" font-size="16" font-weight="400" text-anchor="start">模式字清零，重投暂存事件</text>
+<path d="M306 548H340" class="solid" marker-end="url(#arrow)"/>
+<path d="M597 548H631" class="solid" marker-end="url(#arrow)"/>
+<text x="44" y="617" fill="#1b3447" font-size="17" font-weight="400" text-anchor="start">进入后还需 OpenCamera 才会申请拍摄树。S 5、9 允许新增连接，S 5、8、9 通过命令入口的状态检查。</text>
+<text x="44" y="647" fill="#1b3447" font-size="17" font-weight="400" text-anchor="start">返回时，客户端表为空可以直接进入 S 7。视图清理与服务清理的实机先后次序尚未验证。</text>
+<rect x="22" y="697" width="1236" height="454" rx="13" fill="#fff" stroke="none"/>
+<text x="42" y="736" fill="#196e6b" font-size="17" font-weight="700" text-anchor="start">03</text>
+<text x="83" y="736" fill="#16334a" font-size="22" font-weight="700" text-anchor="start">两条树路径与拍照模型</text>
+<text x="1236" y="736" fill="#4f6576" font-size="16" font-weight="400" text-anchor="end">此处为配置关系，节点出现不代表相机已激活该功能</text>
+<rect x="44" y="755" width="1189" height="77" rx="10" fill="#f3f2ff" stroke="#cacaf0"/>
+<text x="60" y="784" fill="#454686" font-size="19" font-weight="700" text-anchor="start">共同祖先  ·  DA_NEUTRAL  @T118</text>
+<text x="60" y="811" fill="#254157" font-size="16" font-weight="400" text-anchor="start">普通静态拍摄样例和 Scalar 静态拍摄样例从 ROOT 至此共用 38 个具名节点，包括 MEDIA、YUV_MUTE、DISPLAY。</text>
+<rect x="44" y="863" width="571" height="77" rx="10" fill="#eff7fc" stroke="#bbd5e5"/>
+<text x="60" y="892" fill="#154962" font-size="19" font-weight="700" text-anchor="start">普通静态拍摄路径</text>
+<text x="60" y="919" fill="#254157" font-size="16" font-weight="400" text-anchor="start">REC_PB_NEUTRAL → … → LENS_VERSION → CAMERA → FOCUS</text>
+<rect x="660" y="863" width="573" height="77" rx="10" fill="#eaf8f3" stroke="#acd9cc"/>
+<text x="676" y="892" fill="#0c6557" font-size="19" font-weight="700" text-anchor="start">Scalar 静态拍摄路径</text>
+<text x="676" y="919" fill="#254157" font-size="16" font-weight="400" text-anchor="start">SCALAR_NEUTRAL → SCALAR → … → SCALAR_STILL_INTERVAL_REC</text>
+<path d="M329 832V863" class="solid" marker-end="url(#arrow)"/>
+<path d="M947 832V863" class="solid" marker-end="url(#arrow)"/>
+<rect x="44" y="966" width="571" height="77" rx="10" fill="#eff7fc" stroke="#bbd5e5"/>
+<text x="60" y="995" fill="#154962" font-size="19" font-weight="700" text-anchor="start">@T00F  ·  STILL_REC  →  @M00F</text>
+<text x="60" y="1022" fill="#254157" font-size="16" font-weight="400" text-anchor="start">@M00F 另有四处登记，含混合拍摄 @T0E3。</text>
+<rect x="660" y="966" width="573" height="77" rx="10" fill="#eaf8f3" stroke="#acd9cc"/>
+<text x="676" y="995" fill="#0c6557" font-size="19" font-weight="700" text-anchor="start">@T117  ·  SCALAR_STILL_REC  →  @M0EC</text>
+<text x="676" y="1022" fill="#254157" font-size="16" font-weight="400" text-anchor="start">OpenCamera 的静态分支申请其子节点 @T133，含 PATCH。</text>
+<path d="M329 940V966" class="solid" marker-end="url(#arrow)"/>
+<path d="M947 940V966" class="solid" marker-end="url(#arrow)"/>
+<rect x="44" y="1075" width="1189" height="55" rx="10" fill="#142f46" stroke="none"/>
+<path d="M329 1043V1075" class="solid" marker-end="url(#arrow)"/>
+<path d="M947 1043V1075" class="solid" marker-end="url(#arrow)"/>
+<text x="639" y="1110" fill="#ffffff" font-size="18" font-weight="600" text-anchor="middle">同一 ModelStillRecToInstance 工厂可新建对象。实例复用、并行曝光和底层资源归属仍需实机验证。</text>
+<text x="42" y="1172" fill="#526475" font-size="14" font-weight="400" text-anchor="start">本地证据   P12_LIFECYCLE.md     /     data/trees.tsv     /     data/requests.tsv</text>
+</svg>
